@@ -1,0 +1,55 @@
+# Holiday pop-up — dmautosales.com home page
+
+A temporary notice for the holidays: the showroom is closed, but D&M Motorsports can still be reached by phone and email.
+
+**Preview:** https://sigovs.github.io/DM-MOTORS/
+
+| Desktop 1440 | Mobile 390 | Mobile landscape |
+|---|---|---|
+| ![](screenshots/desktop-1440.png) | ![](screenshots/mobile-390.png) | ![](screenshots/mobile-landscape-844.png) |
+
+## Install
+
+1. Open [`holiday-popup.html`](holiday-popup.html).
+2. Paste the **whole file** into the home page template, just before `</body>`.
+
+Nothing else is needed: no jQuery, no extra CSS or JS files. Every selector is scoped under `#dm-holiday`, so it does not affect the rest of the site.
+
+## Settings
+
+At the top of the `<script>` block:
+
+```js
+var HOLIDAY_DATES = "";   // e.g. "Dec 24 – Jan 1"  → shown under the headline; "" hides the line
+var SHOW_UNTIL    = "";   // e.g. "2027-01-01"      → last day it shows; after that it never opens
+```
+
+**Both are still waiting on the client.** Set them once Angie confirms the closure dates. With `SHOW_UNTIL` set, the snippet can stay in the template after the holidays and simply stops showing. Remove it in January anyway.
+
+## Behaviour
+
+- Opens about 0.6 s after page load, **once per browser session** (stored in `sessionStorage`). The preview resets this on every load so it always shows; the real snippet doesn't.
+- Closes with ×, "Continue to site", Esc, or a click on the dimmed background.
+- Uses the native `<dialog>` element, so focus is trapped while it's open and the page behind is inert. Browsers without `<dialog>` support simply never show it.
+- **No inner scrolling at any screen size.** On short screens the card tightens (smaller spacing and headline); below 600 px tall the sign-off is hidden and the two buttons sit side by side. Tested at 1920×940, 1440×900, 1366×657, 1280×720, 1024×600, 390×844, 375×667, 360×640, 320×568, 844×390 and 667×375.
+- No animation. The snowflakes are static inline SVG.
+
+## Fonts
+
+The pop-up loads two Google Fonts itself through the `<link>` tags at the top of the snippet. Both are under the SIL Open Font License (free to use):
+
+- **Barlow Condensed** 600 / 700 — headline, phone, email, team name
+- **Figtree** 400–800 — body text and labels
+
+## Content
+
+| Item | Value | Source |
+|---|---|---|
+| Phone | 630 858-8388 (`tel:+16308588388`) | site footer |
+| Email | dmmotorsports@gmail.com | site footer |
+| "45th year" | 1981 – 2026 | the "Celebrating 45 years" badge on the home page |
+| Closure dates | **pending** | to be confirmed by the client |
+
+## Colours
+
+`#d91413` is the site's red (call button, kicker, red rule). White on `#d91413` is 5.2 : 1 and the grey text `#555` on white is 7.5 : 1, both above WCAG AA.
