@@ -20,18 +20,19 @@ Nothing else is needed: no jQuery, no extra CSS or JS files. Every selector is s
 At the top of the `<script>` block:
 
 ```js
-var HOLIDAY_DATES = "";   // e.g. "Dec 24 – Jan 1"  → shown under the headline; "" hides the line
-var SHOW_UNTIL    = "";   // e.g. "2027-01-01"      → last day it shows; after that it never opens
+var HOLIDAY_DATES = "";             // e.g. "Dec 24 – Jan 1" → shown under the headline; "" hides the line
+var OPEN_DAY      = "2026-12-26";   // showroom open this day → "Open Saturday, Dec 26 · 9am – 5pm" line; hides itself after that day
+var SHOW_UNTIL    = "";             // e.g. "2027-01-01" → last day it shows; after that it never opens
 ```
 
-**Both are still waiting on the client.** Set them once Angie confirms the closure dates. With `SHOW_UNTIL` set, the snippet can stay in the template after the holidays and simply stops showing. Remove it in January anyway.
+`OPEN_DAY` was added on Dec 21 at the client's request: the showroom **is open Saturday, Dec 26**. The text of that line is in the markup (`.dmh-open`). `HOLIDAY_DATES` and `SHOW_UNTIL` **are still waiting on the client.** Set them once Angie confirms the closure dates. With `SHOW_UNTIL` set, the snippet can stay in the template after the holidays and simply stops showing. Remove it in January anyway.
 
 ## Behaviour
 
 - Opens about 0.6 s after page load, **once per browser session** (stored in `sessionStorage`). The preview resets this on every load so it always shows; the real snippet doesn't.
 - Closes with ×, "Continue to site", Esc, or a click on the dimmed background.
 - Uses the native `<dialog>` element, so focus is trapped while it's open and the page behind is inert. Browsers without `<dialog>` support simply never show it.
-- **No inner scrolling at any screen size.** On short screens the card tightens (smaller spacing and headline); below 600 px tall the sign-off is hidden and the two buttons sit side by side. Tested at 1920×940, 1440×900, 1366×657, 1280×720, 1024×600, 390×844, 375×667, 360×640, 320×568, 844×390 and 667×375.
+- **No inner scrolling at any screen size.** On short screens the card tightens (smaller spacing and headline); on phones under 700 px tall the sign-off is hidden; below 600 px tall the sign-off is hidden and the two buttons sit side by side. Tested at 1920×940, 1440×900, 1366×657, 1280×720, 1024×600, 390×844, 375×667, 360×640, 320×568, 844×390 and 667×375.
 - No animation. The snowflakes are static inline SVG.
 
 ## Fonts
@@ -48,8 +49,9 @@ The pop-up loads two Google Fonts itself through the `<link>` tags at the top of
 | Phone | 630 858-8388 (`tel:+16308588388`) | site footer |
 | Email | dmmotorsports@gmail.com | site footer |
 | "45th year" | 1981 – 2026 | the "Celebrating 45 years" badge on the home page |
+| Open Saturday, Dec 26 | 9am – 5pm | client (Dec 21 ticket) for the day; hours are the regular Saturday hours from the site footer |
 | Closure dates | **pending** | to be confirmed by the client |
 
 ## Colours
 
-`#d91413` is the site's red (call button, kicker, red rule). White on `#d91413` is 5.2 : 1 and the grey text `#555` on white is 7.5 : 1, both above WCAG AA.
+`#d91413` is the site's red (call button, kicker, red rule). White on `#d91413` is 5.2 : 1 and the grey text `#555` on white is 7.5 : 1, and the red "Open" label on the `#f2f2f2` strip is 4.6 : 1, all above WCAG AA.

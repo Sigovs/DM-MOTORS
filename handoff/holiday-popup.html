@@ -4,6 +4,8 @@
 
   Settings (edit in the <script> below):
     HOLIDAY_DATES  text shown under the headline, e.g. "Dec 24 – Jan 1". Leave "" to hide the line.
+    OPEN_DAY       a day the showroom IS open, "YYYY-MM-DD"; its line ("Open Saturday, Dec 26 ...")
+                   disappears by itself once that day is over. Leave "" to hide the line.
     SHOW_UNTIL     last day the notice appears, "YYYY-MM-DD". After that day it never shows,
                    so it can be left in the template safely. Leave "" to show until removed.
 
@@ -43,6 +45,10 @@
   #dm-holiday .dmh-dates{margin:10px 0 0;font:500 18px/1.3 'Figtree',Arial,sans-serif;color:#333;}
   #dm-holiday .dmh-body{margin:18px auto 26px;max-width:38ch;font:400 16px/1.55 'Figtree',Arial,sans-serif;color:#333;}
   #dm-holiday .dmh-contacts{display:grid;gap:10px;}
+  #dm-holiday .dmh-open{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 10px;
+    margin:0 0 16px;padding:12px 16px;background:#f2f2f2;
+    font:700 22px/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#111;}
+  #dm-holiday .dmh-open span{font:800 14px/1 'Figtree',Arial,sans-serif;letter-spacing:.12em;color:#d91413;}
   #dm-holiday .dmh-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;
     padding:10px 18px;box-sizing:border-box;text-decoration:none;
     font:700 24px/1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:.02em;}
@@ -79,6 +85,7 @@
     #dm-holiday .dmh-flag{margin-bottom:26px;}
     #dm-holiday h2{font-size:38px;}
     #dm-holiday .dmh-body{margin:12px auto 18px;}
+    #dm-holiday .dmh-open{margin-bottom:12px;padding:9px 14px;font-size:20px;}
     #dm-holiday .dmh-btn{min-height:46px;}
     #dm-holiday .dmh-sign{margin-top:16px;padding-top:12px;}
     #dm-holiday .dmh-x{top:18px;}
@@ -87,9 +94,13 @@
     #dm-holiday .dmh-card{padding-bottom:12px;}
     #dm-holiday .dmh-flag{margin-bottom:16px;}
     #dm-holiday h2{font-size:30px;}
-    #dm-holiday .dmh-body{margin:8px auto 12px;font-size:15px;line-height:1.45;}
+    #dm-holiday .dmh-body{margin:8px auto 10px;font-size:15px;line-height:1.45;}
+    #dm-holiday .dmh-open{margin-bottom:10px;padding:7px 12px;font-size:19px;}
     #dm-holiday .dmh-sign{display:none;}
     #dm-holiday .dmh-x{top:12px;}
+  }
+  @media (max-height:700px) and (max-width:480px){
+    #dm-holiday .dmh-sign{display:none;}
   }
   @media (max-height:600px) and (min-width:560px){
     #dm-holiday .dmh-card{width:min(640px,calc(100% - 32px));}
@@ -116,6 +127,7 @@
       <h2 id="dmh-title">Our showroom is closed for the holidays</h2>
       <p class="dmh-dates" hidden></p>
       <p class="dmh-body" id="dmh-desc">We're still here for you. Call or email us with any question about a car, financing or shipping, and we'll get back to you.</p>
+      <p class="dmh-open"><span>Open</span>Saturday, Dec 26 &middot; 9am&nbsp;&ndash;&nbsp;5pm</p>
       <div class="dmh-contacts">
         <a class="dmh-btn dmh-call" href="tel:+16308588388"><small>Call</small>630 858-8388</a>
         <a class="dmh-btn dmh-mail" href="mailto:dmmotorsports@gmail.com"><small>Email</small>dmmotorsports@gmail.com</a>
@@ -129,6 +141,7 @@
 <script>
 (function () {
   var HOLIDAY_DATES = "";   // e.g. "Dec 24 – Jan 1"
+  var OPEN_DAY      = "2026-12-26";   // showroom open this day; line hides after it
   var SHOW_UNTIL    = "";   // e.g. "2027-01-01" (last day shown)
 
   var dlg = document.getElementById('dm-holiday');
@@ -136,6 +149,8 @@
   if (SHOW_UNTIL && new Date() > new Date(SHOW_UNTIL + 'T23:59:59')) { dlg.remove(); return; }
   try { if (sessionStorage.getItem('dmHolidaySeen')) return; } catch (e) {}
 
+  var openLine = dlg.querySelector('.dmh-open');
+  if (!OPEN_DAY || new Date() > new Date(OPEN_DAY + 'T23:59:59')) openLine.remove();
   if (HOLIDAY_DATES) { var d = dlg.querySelector('.dmh-dates'); d.textContent = HOLIDAY_DATES; d.hidden = false; }
 
   dlg.addEventListener('close', function () { try { sessionStorage.setItem('dmHolidaySeen', '1'); } catch (e) {} });
