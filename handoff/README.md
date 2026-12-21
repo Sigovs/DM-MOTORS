@@ -1,8 +1,8 @@
-# Holiday pop-up — dmautosales.com home page
+# Holiday pop-up — Version 3 — dmautosales.com home page
 
 A temporary notice for the holidays: the showroom is closed, but D&M Motorsports can still be reached by phone and email.
 
-**Preview:** https://sigovs.github.io/DM-MOTORS/
+**Preview (Version 3):** https://sigovs.github.io/DM-MOTORS/v3/
 
 | Desktop 1440 | Mobile 390 | Mobile landscape |
 |---|---|---|
@@ -10,7 +10,7 @@ A temporary notice for the holidays: the showroom is closed, but D&M Motorsports
 
 ## Install
 
-1. Open [`holiday-popup.html`](holiday-popup.html).
+1. Open [`holiday-popup-v3.html`](holiday-popup-v3.html).
 2. Paste the **whole file** into the home page template, just before `</body>`.
 
 Nothing else is needed: no jQuery, no extra CSS or JS files. Every selector is scoped under `#dm-holiday`, so it does not affect the rest of the site.
