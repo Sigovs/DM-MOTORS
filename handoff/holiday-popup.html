@@ -3,7 +3,7 @@
   Paste this whole block just before </body> on the home page template.
 
   Settings (edit in the <script> below):
-    HOLIDAY_DATES  text shown under the headline, e.g. "Dec 24 – Jan 1". Leave "" to hide the line.
+    Closure dates are written in the markup: <p class="dmh-dates">…Dec 24 – Jan 1</p>.
     OPEN_DAY       a day the showroom IS open, "YYYY-MM-DD"; its line ("Open Saturday, Dec 26 ...")
                    disappears by itself once that day is over. Leave "" to hide the line.
     SHOW_UNTIL     last day the notice appears, "YYYY-MM-DD". After that day it never shows,
@@ -42,7 +42,9 @@
   #dm-holiday .dmh-kicker svg{width:16px;height:16px;flex:none;}
   #dm-holiday h2{margin:0;font:600 46px/1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;
     text-transform:uppercase;color:#111;text-wrap:balance;}
-  #dm-holiday .dmh-dates{margin:10px 0 0;font:500 18px/1.3 'Figtree',Arial,sans-serif;color:#333;}
+  #dm-holiday .dmh-dates{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin:12px 0 0;
+    font:700 26px/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#111;}
+  #dm-holiday .dmh-dates span{font:800 14px/1 'Figtree',Arial,sans-serif;letter-spacing:.12em;color:#d91413;}
   #dm-holiday .dmh-body{margin:18px auto 26px;max-width:38ch;font:400 16px/1.55 'Figtree',Arial,sans-serif;color:#333;}
   #dm-holiday .dmh-contacts{display:grid;gap:10px;}
   #dm-holiday .dmh-open{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 10px;
@@ -94,6 +96,7 @@
     #dm-holiday .dmh-card{padding-bottom:12px;}
     #dm-holiday .dmh-flag{margin-bottom:16px;}
     #dm-holiday h2{font-size:30px;}
+    #dm-holiday .dmh-dates{margin-top:6px;font-size:22px;}
     #dm-holiday .dmh-body{margin:8px auto 10px;font-size:15px;line-height:1.45;}
     #dm-holiday .dmh-open{margin-bottom:10px;padding:7px 12px;font-size:19px;}
     #dm-holiday .dmh-sign{display:none;}
@@ -125,7 +128,7 @@
     <div class="dmh-content">
       <p class="dmh-kicker"><svg aria-hidden="true"><use href="#dmh-flake"/></svg>Happy Holidays<svg aria-hidden="true"><use href="#dmh-flake"/></svg></p>
       <h2 id="dmh-title">Our showroom is closed for the holidays</h2>
-      <p class="dmh-dates" hidden></p>
+      <p class="dmh-dates"><span>Closed</span>Dec 24 &ndash; Jan 1</p>
       <p class="dmh-body" id="dmh-desc">We're still here for you. Call or email us with any question about a car, financing or shipping, and we'll get back to you.</p>
       <p class="dmh-open"><span>Open</span>Saturday, Dec 26 &middot; 9am&nbsp;&ndash;&nbsp;5pm</p>
       <div class="dmh-contacts">
@@ -140,9 +143,8 @@
 
 <script>
 (function () {
-  var HOLIDAY_DATES = "";   // e.g. "Dec 24 – Jan 1"
   var OPEN_DAY      = "2026-12-26";   // showroom open this day; line hides after it
-  var SHOW_UNTIL    = "";   // e.g. "2027-01-01" (last day shown)
+  var SHOW_UNTIL    = "2027-01-01";   // e.g. "2027-01-01" (last day shown)
 
   var dlg = document.getElementById('dm-holiday');
   if (!dlg || typeof dlg.showModal !== 'function') return;
@@ -151,7 +153,6 @@
 
   var openLine = dlg.querySelector('.dmh-open');
   if (!OPEN_DAY || new Date() > new Date(OPEN_DAY + 'T23:59:59')) openLine.remove();
-  if (HOLIDAY_DATES) { var d = dlg.querySelector('.dmh-dates'); d.textContent = HOLIDAY_DATES; d.hidden = false; }
 
   dlg.addEventListener('close', function () { try { sessionStorage.setItem('dmHolidaySeen', '1'); } catch (e) {} });
   dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-dmh-close]')) dlg.close(); });

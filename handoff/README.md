@@ -20,12 +20,13 @@ Nothing else is needed: no jQuery, no extra CSS or JS files. Every selector is s
 At the top of the `<script>` block:
 
 ```js
-var HOLIDAY_DATES = "";             // e.g. "Dec 24 – Jan 1" → shown under the headline; "" hides the line
 var OPEN_DAY      = "2026-12-26";   // showroom open this day → "Open Saturday, Dec 26 · 9am – 5pm" line; hides itself after that day
-var SHOW_UNTIL    = "";             // e.g. "2027-01-01" → last day it shows; after that it never opens
+var SHOW_UNTIL    = "2027-01-01";   // last day it shows (they reopen Jan 2); after that it never opens
 ```
 
-`OPEN_DAY` was added on Dec 21 at the client's request: the showroom **is open Saturday, Dec 26**. The text of that line is in the markup (`.dmh-open`). `HOLIDAY_DATES` and `SHOW_UNTIL` **are still waiting on the client.** Set them once Angie confirms the closure dates. With `SHOW_UNTIL` set, the snippet can stay in the template after the holidays and simply stops showing. Remove it in January anyway.
+**Version 3 (Dec 21): the closure dates are now written in the markup**, `<p class="dmh-dates"><span>Closed</span>Dec 24 – Jan 1</p>`, so nothing has to be filled in on install. Paste the file as is, with no edits. In version 2 the dates were only a setting, and they were lost when the file was replaced.
+
+`OPEN_DAY`: the showroom **is open Saturday, Dec 26**; that line (`.dmh-open`) hides itself after the 26th. With `SHOW_UNTIL` set, the snippet can stay in the template after the holidays and simply stops showing. Remove it in January anyway.
 
 ## Behaviour
 
@@ -50,7 +51,7 @@ The pop-up loads two Google Fonts itself through the `<link>` tags at the top of
 | Email | dmmotorsports@gmail.com | site footer |
 | "45th year" | 1981 – 2026 | the "Celebrating 45 years" badge on the home page |
 | Open Saturday, Dec 26 | 9am – 5pm | client (Dec 21 ticket) for the day; hours are the regular Saturday hours from the site footer |
-| Closure dates | **pending** | to be confirmed by the client |
+| Closed | Dec 24 – Jan 1 | client, via Kirsten (Dec 21) |
 
 ## Colours
 
